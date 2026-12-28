@@ -221,6 +221,45 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .portrait #actions span{font-size:32px}
 .portrait #actions #briquet span,.portrait #actions #changer span{font-size:18px;left:-6px;right:-6px}
 .portrait #menu,#stage.portrait.compact #menu{right:10px;top:176px;width:64px;height:60px}
+
+/* ---------- mode réglage ---------- */
+.fantome.verreVol>svg{width:100%;height:100%;overflow:visible}
+#outils #reglage{grid-column:1/-1}
+.portrait .voile button#voirReglage{display:block;margin:14px auto 0}
+#poignees{position:fixed;inset:0;z-index:20;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+#poignees[hidden],#panneau[hidden],#panneau [hidden]{display:none}
+#poignees div{position:absolute;box-sizing:border-box;border:1.5px dashed #cdeeff88;border-radius:8px;pointer-events:none}
+#poignees div.choisi{border:3px solid #ffe29a;box-shadow:0 0 0 2px #000a,0 0 18px #ffe29a88;z-index:1}
+#poignees div.choisi::after{content:attr(data-nom);position:absolute;left:0;bottom:100%;margin-bottom:4px;white-space:nowrap;padding:2px 8px;border-radius:6px;background:#ffe29a;color:#10173f;font:700 14px/1.3 var(--corps)}
+#poignees div.choisi.haut::after{bottom:auto;top:4px;left:4px}
+#poignees div.choisi.fin::after{left:auto;right:0}
+#poignees div.choisi.haut.fin::after{right:4px}
+#panneau{position:fixed;z-index:30;box-sizing:border-box;overflow:auto;max-height:calc(100% - 12px);padding:8px 10px 10px;background:#0a1238f7;border:2px solid var(--laiton);border-radius:12px;box-shadow:0 10px 30px #000c;font:600 16px/1.25 var(--corps);color:var(--texte)}
+#panneau[data-ou=haut]{left:6px;right:6px;top:max(6px,env(safe-area-inset-top));max-height:48%}
+#panneau[data-ou=bas]{left:6px;right:6px;bottom:max(6px,env(safe-area-inset-bottom));max-height:48%}
+#panneau[data-ou=gauche]{left:6px;top:6px;width:min(300px,46vw)}
+#panneau[data-ou=droite]{right:6px;top:6px;width:min(300px,46vw)}
+#panneau header{display:flex;align-items:center;justify-content:space-between;gap:8px;font:800 16px var(--titre);color:#f3dca2}
+#panneau header span{display:flex;gap:6px}
+#panneau.plie .corps{display:none}
+#panneau button{font:700 15px var(--corps);padding:5px 9px;min-height:36px}
+#panneau header button{min-width:40px;font-size:18px}
+#panneau nav{display:flex;gap:6px;margin:8px 0}
+#panneau nav button{flex:1;padding:4px}
+#panneau nav button[aria-selected=true]{background:linear-gradient(#ffe9a8,#d2ae62);color:#10173f;text-shadow:none}
+#panneau section{display:flex;flex-direction:column;gap:8px}
+#panneau p{margin:0;font-size:15px;color:var(--glace)}
+#panneau select{width:100%;min-height:38px;font:700 17px var(--corps);color:var(--texte);background:#16216a;border:1px solid var(--laiton);border-radius:6px;padding:4px 8px}
+#panneau .ligne{display:flex;align-items:center;gap:6px}
+#panneau .ligne>span{flex:none;min-width:66px}
+#panneau .ligne input{flex:1;min-width:0;height:34px;accent-color:#2aa8ff;touch-action:none}
+#panneau .ligne output{flex:none;width:46px;text-align:right;font-variant-numeric:tabular-nums}
+#panneau .ligne button{min-width:36px;font-size:20px;padding:2px}
+#panneau .paire{display:flex;gap:6px}
+#panneau .paire button{flex:1}
+#panneau textarea{width:100%;box-sizing:border-box;resize:none;font:13px/1.35 ui-monospace,Menlo,monospace;color:var(--texte);background:#05092a;border:1px solid var(--laiton);border-radius:6px;padding:6px;user-select:text;-webkit-user-select:text}
+#panneau #modInfo{min-height:1.2em;margin:6px 0;color:#ffe29a}
+#panneau .fin{width:100%}
 </style>
 </head>
 <body>
@@ -249,7 +288,7 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 <section class="ardoise" id="zoneS"><h2>Vos pièces</h2><div id="purse"><i id="ecu"></i><span id="bourse">0</span></div><div id="manche"></div><div id="record"></div><div id="reste"></div></section>
 <section class="ardoise" id="zoneP"><h2>Votre ivresse</h2><div class="jauge" id="jP"></div></section>
 <div id="bulle" aria-live="polite"><span id="msg"></span></div>
-<div id="outils"><button id="musique">Musique : du jeu</button><button id="choisir">Choisir ma musique</button><input type="file" id="fichier" accept="audio/*" hidden><button id="anim"></button><button id="son">Bruitages : activés</button><button id="plein">Plein écran</button><button id="accueil">Accueil</button></div>
+<div id="outils"><button id="reglage">Mode réglage (mod)</button><button id="musique">Musique : du jeu</button><button id="choisir">Choisir ma musique</button><input type="file" id="fichier" accept="audio/*" hidden><button id="anim"></button><button id="son">Bruitages : activés</button><button id="plein">Plein écran</button><button id="accueil">Accueil</button></div>
 
 <div id="plateau"></div>
 
@@ -260,7 +299,7 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 <section class="voile on" id="ecranAccueil"><div class="cadre" id="cadreA"></div><div class="texte">
 <h1><span id="titre">Minuit Bleu</span></h1>
 <p>Des verres tous bleus, tous pareils. Certains sont de l'alcool, les autres du sirop. Faites tomber Lucien avant de tomber vous-même.</p>
-<button id="jouer">Jouer</button><button id="voirRegles">Règles</button>
+<button id="jouer">Jouer</button><button id="voirRegles">Règles</button><button id="voirReglage">Mode réglage</button>
 </div></section>
 <section class="voile" id="ecranRegles"><div style="width:860px">
 <h1 style="font-size:40px">Les règles</h1>
@@ -402,12 +441,12 @@ const REACTIONS={
 };
 /* gros plan qui traverse l'écran quand l'alcool touche quelqu'un */
 function grosPlan(nom){
-  if(!anime||!GP[nom])return;
+  if(!anime||!GP[nom]||!VOL.g)return;
   document.querySelectorAll('.grosplan').forEach(x=>x.remove());
-  const d=document.createElement('div');d.className='grosplan '+nom;d.setAttribute('aria-hidden','true');
+  const d=document.createElement('div');d.className='grosplan '+nom;d.style.scale=String(VOL.g);const loin=Math.max(1,1/VOL.g);d.setAttribute('aria-hidden','true');
   const im=new Image();im.alt='';im.src=GP[nom];d.appendChild(im);$('stage').appendChild(d);
   im.animate([{transform:'scale(1.14)'},{transform:'scale(1)'}],{duration:1400,easing:'ease-out',fill:'forwards'});
-  d.animate([{transform:'translateX(-108%) skewY(-3deg)'},{transform:'translateX(0) skewY(-3deg)',offset:.16},{transform:'translateX(1%) skewY(-3deg)',offset:.84},{transform:'translateX(108%) skewY(-3deg)'}],{duration:1400,easing:'ease-in-out',fill:'forwards'}).onfinish=()=>d.remove();
+  d.animate([{transform:`translateX(${-108*loin}%) skewY(-3deg)`},{transform:'translateX(0) skewY(-3deg)',offset:.16},{transform:'translateX(1%) skewY(-3deg)',offset:.84},{transform:`translateX(${108*loin}%) skewY(-3deg)`}],{duration:1400,easing:'ease-in-out',fill:'forwards'}).onfinish=()=>d.remove();
 }
 function reagir(k){
   if(!anime)return;
@@ -584,13 +623,14 @@ function fantome(el,html,classe){
 /* le verre s'envole vers celui qui le boit, se renverse et se vide */
 function boireVerre(el,qui){
   if(!anime||!el)return;
-  const[d,p]=fantome(el,verreTenu(),'');el.style.visibility='hidden';
+  const[d,p]=fantome(el,verreTenu(),'verreVol');el.style.visibility='hidden';
+  const e=qui==='p'?reglageDe('md').s:1;
   if(qui==='p'){$('boire').classList.add('prise');setTimeout(()=>$('boire').classList.remove('prise'),1000)}
   if(qui==='l')setTimeout(()=>{if(S&&S.mood!=='boit')humeur('boit')},380);
   const st=$('stage'), [lx,ly]=surLui(.38,.47), dx=(qui==='l'?lx:st.offsetWidth/2)-p.cx, dy=(qui==='l'?ly:st.offsetHeight*.74)-p.cy;
   const images=qui==='l'
     ?[{transform:'none',opacity:1},{transform:`translate(${dx*.55}px,${dy*.7-60}px) rotate(-12deg) scale(1.2)`,offset:.3},{transform:`translate(${dx}px,${dy}px) rotate(-30deg) scale(1.15)`,opacity:1,offset:.45},{transform:`translate(${dx}px,${dy-20}px) rotate(-45deg) scale(1)`,opacity:0,offset:.62},{transform:`translate(${dx}px,${dy-20}px) rotate(-45deg) scale(1)`,opacity:0}]
-    :[{transform:'none'},{transform:`translate(${dx}px,${dy-90}px) scale(2.1)`,offset:.45},{transform:`translate(${dx}px,${dy}px) rotate(105deg) scale(2.7)`,opacity:1,offset:.82},{transform:`translate(${dx}px,${dy+60}px) rotate(120deg) scale(3.1)`,opacity:0}];
+    :[{transform:'none'},{transform:`translate(${dx}px,${dy-90}px) scale(${2.1*e})`,offset:.45},{transform:`translate(${dx}px,${dy}px) rotate(105deg) scale(${2.7*e})`,opacity:1,offset:.82},{transform:`translate(${dx}px,${dy+60}px) rotate(120deg) scale(${3.1*e})`,opacity:0}];
   d.animate(images,{duration:1000,easing:'ease-in-out',fill:'forwards'}).onfinish=()=>d.remove();
   if(qui==='l')d.querySelectorAll('.gant').forEach(g=>g.animate([{opacity:1},{opacity:1,offset:.3},{opacity:0,offset:.45},{opacity:0}],{duration:1000,fill:'forwards'}));
   if(qui!=='l')d.querySelector('.liq').animate([{transform:'scaleY(1)'},{transform:'scaleY(1)',offset:.55},{transform:'scaleY(.05)',offset:.9},{transform:'scaleY(.05)'}],{duration:1000,fill:'forwards'});
@@ -701,25 +741,29 @@ function rangerTablette(){const t=$('tablette');if(t.className==='on'){t.classNa
 function viderTablette(){$('tablette').className='';document.querySelectorAll('.fantome').forEach(d=>d.remove())}
 
 const CARTES={"♠":["Double dose","Alcool ×2"],"♥":["Verre d'eau","Ivresse −1"],"♦":["Au seau","Jette un verre"],"♣":["Diversion","Lucien passe"]};
-let S=null,busy=false,gen=0,muet=false,ac=null;
+let S=null,busy=false,gen=0,muet=false,ac=null,busMusique=null,enReglage=false;
+const VOL={m:1,b:1,g:1};
 const rnd=n=>Math.floor(Math.random()*n), pick=a=>a[rnd(a.length)];
 const lire=()=>{try{return +localStorage.getItem('minuitbleu.record')||0}catch(e){return 0}};
 const noter=v=>{try{if(v>lire())localStorage.setItem('minuitbleu.record',v)}catch(e){}};
 
 /* sons synthétiques */
 function son(type){
-  if(muet)return;
+  if(muet||!VOL.b)return;
   try{
     ctx();
     const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();
     const [f1,f2,d,w]={clic:[520,520,.06,'triangle'],verre:[1900,1500,.18,'sine'],gorgee:[260,90,.3,'sine'],piece:[1400,2100,.09,'triangle'],flamme:[90,240,.45,'sawtooth'],gagne:[440,880,.6,'triangle'],perdu:[300,80,.8,'triangle']}[type];
     o.type=w;o.frequency.setValueAtTime(f1,t);o.frequency.exponentialRampToValueAtTime(f2,t+d);
-    g.gain.setValueAtTime(type==='flamme'?.04:.12,t);g.gain.exponentialRampToValueAtTime(.001,t+d);
+    g.gain.setValueAtTime((type==='flamme'?.04:.12)*VOL.b,t);g.gain.exponentialRampToValueAtTime(.001,t+d);
     o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d);
   }catch(e){}
 }
 
-function ctx(){ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()}
+function ctx(){
+  ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();
+  if(!busMusique){busMusique=ac.createGain();busMusique.gain.value=VOL.m;busMusique.connect(ac.destination)}
+}
 
 /* musique originale jouée par synthèse : quatre mesures en la mineur, en boucle */
 let mus=null,horloge=null,pas=0,prochain=0;
@@ -753,7 +797,7 @@ function jouerMorceau(){
     ctx();if(source)return;
     const g=ac.createGain();g.gain.value=.7;
     source=ac.createBufferSource();source.buffer=morceau;source.loop=true;
-    source.connect(g).connect(ac.destination);source.start();
+    source.connect(g).connect(busMusique);source.start();
   }catch(e){}
 }
 function musique(){
@@ -764,10 +808,10 @@ function musique(){
   try{
     ctx();
     if(!mus){
-      mus=ac.createGain();mus.connect(ac.destination);
+      mus=ac.createGain();mus.connect(busMusique);
       const echo=ac.createDelay(1),retour=ac.createGain(),niveau=ac.createGain();
       echo.delayTime.value=CROCHE*1.5;retour.gain.value=.3;niveau.gain.value=.35;
-      mus.connect(echo);echo.connect(retour).connect(echo);echo.connect(niveau).connect(ac.destination);
+      mus.connect(echo);echo.connect(retour).connect(echo);echo.connect(niveau).connect(busMusique);
     }
     mus.gain.setTargetAtTime(.9,ac.currentTime,.3);
     prochain=ac.currentTime+.1;horloge=setInterval(planifier,100);planifier();
@@ -1005,6 +1049,7 @@ retrouver();
 $('son').onclick=()=>{muet=!muet;$('son').textContent='Bruitages : '+(muet?'coupés':'activés')};
 $('plein').onclick=()=>{const p=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.();p?.catch(()=>dit("Le plein écran n'est pas autorisé ici."))};
 addEventListener('keydown',e=>{
+  if(enReglage){if(e.key==='Escape')sortir();return}
   if(!S||document.querySelector('.voile.on'))return;
   const k=e.key.toLowerCase(), n=+e.code.replace(/^(Digit|Numpad)/,'');
   if(n>=1&&S.verres[n-1]&&S.tour==='p'&&!busy){S.sel=S.verres[n-1].id;son('clic');rendre()}
@@ -1029,12 +1074,233 @@ const TOUR=['confiant','malicieux','heureux','surpris','determine','gene'];let t
 setInterval(()=>{if(anime&&!window.figer&&$('ecranAccueil').classList.contains('on'))humeur(TOUR[++tour%TOUR.length])},3800);
 voile('ecranAccueil');humeur('confiant');
 
+/* ================= mode réglage (mod) ================= */
+const OBJETS=[
+  ['lucien','Lucien','#lucien','50% 100%'],
+  ['md','Main droite (boire)','#boire','100% 100%'],
+  ['mg','Main gauche (servir)','#servir','0% 100%'],
+  ['verres','Verres','#plateau','50% 50%'],
+  ['briquet','Briquet','#briquet','50% 100%'],
+  ['cloche','Sonnette','#changer','50% 100%'],
+  ['cartes','Cartes','#main','50% 50%'],
+  ['table','Table et tapis','#comptoir','50% 0%'],
+  ['bulle','Messages','#bulle','50% 50%'],
+  ['jaugeL','Ivresse de Lucien','#zoneL','50% 50%'],
+  ['pieces','Vos pièces','#zoneS','50% 50%'],
+  ['jaugeP','Votre ivresse','#zoneP','50% 50%'],
+  ['menu','Bouton menu','#menu','50% 50%']];
+const MOD_BASE={"l":{},"d":{},"son":{}};
+const CLE_MOD='minuitbleu.mod';
+const borne=(v,a,b,def)=>Number.isFinite(+v)?Math.min(b,Math.max(a,+v)):def;
+/* un code reçu ou relu ne garde que des nombres bornés, sur des objets connus */
+function nettoyer(m){
+  const p={l:{},d:{},son:{}};
+  if(!m||typeof m!=='object')return p;
+  for(const k of ['l','d'])for(const[id]of OBJETS){
+    const r=m[k]?.[id];if(!r)continue;
+    p[k][id]={s:Math.round(borne(r.s,.3,1.8,1)*100)/100,x:Math.round(borne(r.x,-1500,1500,0)),y:Math.round(borne(r.y,-1500,1500,0))};
+  }
+  for(const[c,max]of[['m',100],['b',100],['g',150]])if(m.son&&m.son[c]!==undefined)p.son[c]=Math.round(borne(m.son[c],0,max,100));
+  return p;
+}
+let MOD=(()=>{try{return nettoyer(JSON.parse(localStorage.getItem(CLE_MOD)||'null'))}catch(e){return nettoyer(null)}})();
+const sauver=()=>{try{localStorage.setItem(CLE_MOD,JSON.stringify(MOD))}catch(e){}};
+const cle=()=>$('stage').classList.contains('portrait')?'d':'l';
+function reglageDe(id){const k=cle();return Object.assign({s:1,x:0,y:0},MOD_BASE[k]?.[id],MOD[k][id])}
+const sonsDe=()=>Object.assign({m:100,b:100,g:100},MOD_BASE.son,MOD.son);
+const complet=()=>nettoyer({l:{...MOD_BASE.l,...MOD.l},d:{...MOD_BASE.d,...MOD.d},son:{...MOD_BASE.son,...MOD.son}});
+function appliquer(){
+  for(const[id,,sel,origine]of OBJETS){
+    const el=document.querySelector(sel),r=reglageDe(id);
+    el.style.translate=r.x||r.y?`${r.x}px ${r.y}px`:'';el.style.scale=r.s!==1?String(r.s):'';el.style.transformOrigin=origine;
+  }
+  const s=sonsDe();VOL.m=s.m/100;VOL.b=s.b/100;VOL.g=s.g/100;
+  if(busMusique)busMusique.gain.setTargetAtTime(VOL.m,ac.currentTime,.05);
+}
+
+/* ---------- la couche qui attrape les objets, et le panneau ---------- */
+const poignees=document.createElement('div');poignees.id='poignees';poignees.hidden=true;
+const panneau=document.createElement('div');panneau.id='panneau';panneau.hidden=true;panneau.setAttribute('role','dialog');panneau.setAttribute('aria-label','Mode réglage');
+panneau.innerHTML=`<header><b>Mode réglage</b><span><button data-a="place" aria-label="Déplacer le panneau">⇅</button><button data-a="plier" aria-label="Réduire le panneau">—</button></span></header>
+<div class="corps">
+<nav><button data-o="objet">Objets</button><button data-o="son">Son et effets</button><button data-o="code">Mon mod</button></nav>
+<section data-s="objet">
+  <select id="modObjet" aria-label="Objet à régler">${OBJETS.map(([id,n])=>`<option value="${id}">${n}</option>`).join('')}</select>
+  <div class="ligne"><span>Taille</span><button data-a="moins" aria-label="Réduire">−</button><input type="range" id="modTaille" min="30" max="180" aria-label="Taille"><button data-a="plus" aria-label="Agrandir">+</button><output id="modPct"></output></div>
+  <p>Glissez un objet pour le déplacer. Pincez à deux doigts pour changer sa taille.</p>
+  <div class="paire"><button data-a="remettre">Remettre cet objet</button><button data-a="tout">Tout remettre</button></div>
+</section>
+<section data-s="son">
+  <div class="ligne"><span>Musique</span><input type="range" id="modM" min="0" max="100" aria-label="Volume de la musique"><output></output></div>
+  <div class="ligne"><span>Bruitages</span><input type="range" id="modB" min="0" max="100" aria-label="Volume des bruitages"><output></output></div>
+  <div class="ligne"><span>Gros plans</span><input type="range" id="modG" min="0" max="150" aria-label="Taille des gros plans"><output></output></div>
+  <div class="paire"><button data-a="piste"></button><button data-a="choisir">Choisir ma musique</button></div>
+  <button data-a="tester">▶ Tester les animations</button>
+</section>
+<section data-s="code">
+  <p>Quand tout vous plaît, envoyez-moi ce code : je rendrai ces réglages définitifs.</p>
+  <textarea id="modCode" rows="4" spellcheck="false" aria-label="Code du mod"></textarea>
+  <div class="paire"><button data-a="copier">Copier le code</button><button data-a="coller">Appliquer ce code</button></div>
+</section>
+<p id="modInfo" role="status"></p>
+<button data-a="fin" class="fin">Terminer</button>
+</div>`;
+document.body.append(poignees,panneau);
+
+let choisi='md',onglet='objet',place=null,sauve=null,attente=0,essai=false,confirmer=0;
+const info=t=>{$('modInfo').textContent=t};
+const def=id=>OBJETS.find(o=>o[0]===id);
+function cadreDe(id){const sel=def(id)[2];return (id==='bulle'?$('msg'):document.querySelector(sel)).getBoundingClientRect()}
+function contours(){
+  if(!enReglage)return;
+  const st=$('stage').getBoundingClientRect();
+  poignees.innerHTML=OBJETS.map(([id,nom])=>{
+    const r=cadreDe(id), x=Math.max(r.left,st.left), y=Math.max(r.top,st.top), w=Math.min(r.right,st.right)-x, h=Math.min(r.bottom,st.bottom)-y;
+    return w>0&&h>0?`<div class="${id===choisi?'choisi':''}${y<30?' haut':''}${x>innerWidth*.55?' fin':''}" data-nom="${nom}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px"></div>`:'';
+  }).join('');
+}
+/* le plus petit objet sous le doigt l'emporte */
+function sous(px,py){
+  let mieux=null,aire=Infinity;
+  for(const[id]of OBJETS){const r=cadreDe(id);if(px>=r.left&&px<=r.right&&py>=r.top&&py<=r.bottom&&r.width*r.height<aire){mieux=id;aire=r.width*r.height}}
+  return mieux;
+}
+function placer(){
+  const cote=innerWidth>innerHeight, r=cadreDe(choisi);
+  const auto=cote?(r.left+r.width/2>innerWidth/2?'gauche':'droite'):(r.top+r.height/2>innerHeight/2?'haut':'bas');
+  panneau.dataset.ou=place?(cote?(place>0?'droite':'gauche'):(place>0?'bas':'haut')):auto;
+}
+function rafraichir(){
+  const r=reglageDe(choisi), s=sonsDe();
+  $('modObjet').value=choisi;$('modTaille').value=Math.round(r.s*100);$('modPct').textContent=Math.round(r.s*100)+' %';
+  for(const[i,c]of[['modM','m'],['modB','b'],['modG','g']]){$(i).value=s[c];$(i).nextElementSibling.textContent=s[c]+' %'}
+  panneau.querySelector('[data-a=piste]').textContent=$('musique').textContent;
+  for(const x of panneau.querySelectorAll('[data-s]'))x.hidden=x.dataset.s!==onglet;
+  for(const x of panneau.querySelectorAll('[data-o]'))x.setAttribute('aria-selected',x.dataset.o===onglet);
+  if(onglet==='code'&&document.activeElement!==$('modCode'))$('modCode').value='MB1:'+JSON.stringify(complet());
+}
+/* écrit la taille et la position d'un objet, sans le laisser sortir de l'écran */
+function regler(id,r){
+  const k=cle(), avant=reglageDe(id);MOD[k][id]={s:Math.round(borne(r.s,.3,1.8,1)*100)/100,x:Math.round(r.x),y:Math.round(r.y)};appliquer();
+  const e=$('stage').getBoundingClientRect(), c=cadreDe(id), K=+$('stage').dataset.k||1;
+  const sortie=(v,a,b)=>v<a?a-v:v>b?b-v:0;
+  const dx=sortie(c.left+c.width/2,e.left+12,e.right-12), dy=sortie(c.top+c.height/2,e.top+12,e.bottom-12);
+  if(id!=='table'&&(dx||dy)){MOD[k][id].x+=Math.round(dx/K);MOD[k][id].y+=Math.round(dy/K);appliquer()}
+  contours();rafraichir();
+}
+
+const doigts=new Map();let prise=null;
+const ecart=()=>{const[a,b]=[...doigts.values()];return Math.hypot(a.x-b.x,a.y-b.y)||1};
+poignees.addEventListener('pointerdown',e=>{
+  e.preventDefault();doigts.set(e.pointerId,{x:e.clientX,y:e.clientY});try{poignees.setPointerCapture(e.pointerId)}catch(err){}
+  if(doigts.size===2){prise={pince:ecart(),r:reglageDe(choisi)};return}
+  const id=sous(e.clientX,e.clientY);if(!id){prise=null;return}
+  choisi=id;info('');prise={x:e.clientX,y:e.clientY,r:reglageDe(id),bouge:false};contours();rafraichir();
+});
+poignees.addEventListener('pointermove',e=>{
+  if(!doigts.has(e.pointerId))return;doigts.set(e.pointerId,{x:e.clientX,y:e.clientY});if(!prise)return;
+  if(prise.pince){if(doigts.size===2)regler(choisi,{...prise.r,s:prise.r.s*ecart()/prise.pince});return}
+  const dx=e.clientX-prise.x,dy=e.clientY-prise.y,K=+$('stage').dataset.k||1;
+  if(!prise.bouge&&Math.hypot(dx,dy)<5)return;prise.bouge=true;
+  regler(choisi,{s:prise.r.s,x:prise.r.x+dx/K,y:prise.r.y+dy/K});
+});
+const lacher=e=>{if(!doigts.delete(e.pointerId))return;if(!doigts.size){prise=null;sauver();place=null;placer()}else if(prise?.pince)prise=null};
+poignees.addEventListener('pointerup',lacher);poignees.addEventListener('pointercancel',lacher);
+
+$('modObjet').onchange=e=>{choisi=e.target.value;place=null;contours();rafraichir();placer()};
+$('modTaille').oninput=e=>{regler(choisi,{...reglageDe(choisi),s:e.target.value/100});sauver()};
+for(const[i,c]of[['modM','m'],['modB','b'],['modG','g']]){
+  $(i).oninput=e=>{MOD.son[c]=+e.target.value;sauver();appliquer();rafraichir()};
+}
+$('modB').onchange=()=>son('verre');
+$('modG').onchange=()=>grosPlan('nargue');
+
+const pause=ms=>new Promise(r=>setTimeout(r,ms));
+/* rejoue un tour complet sur le plateau d'exemple, sans rien compter */
+async function tester(){
+  if(essai)return;
+  if(!anime){info('Les animations sont coupées : réactivez-les dans le menu.');return}
+  essai=true;const g=gen, verre=()=>$('plateau').querySelector('.verre');
+  const etapes=[[()=>{boireVerre(verre(),'p');son('verre')},950],[()=>{son('gorgee');humeur('malicieux');grosPlan('nargue')},1500],
+    [()=>{rendre();boireVerre(verre(),'l');son('verre')},1600],[()=>{son('gorgee');humeur('colere');grosPlan('colere')},1600],
+    [()=>{rendre();allumer(verre(),true);son('flamme')},1500],[()=>{humeur('confiant');rendre()},0]];
+  for(const[faire,ms]of etapes){if(g!==gen)break;faire();await pause(ms)}
+  essai=false;contours();
+}
+function code(){return 'MB1:'+JSON.stringify(complet())}
+async function copier(){
+  const t=$('modCode');t.value=code();
+  try{await navigator.clipboard.writeText(t.value);info('Code copié. Collez-le dans notre conversation.');return}catch(e){}
+  t.focus();t.select();t.setSelectionRange(0,t.value.length);
+  let ok=false;try{ok=document.execCommand('copy')}catch(e){}
+  info(ok?'Code copié. Collez-le dans notre conversation.':'Appui long sur le code, puis « Copier ».');
+}
+function coller(){
+  const t=$('modCode').value.trim();
+  try{if(!t.startsWith('MB1:'))throw 0;MOD=nettoyer(JSON.parse(t.slice(4)));sauver();appliquer();contours();rafraichir();info('Code appliqué.')}
+  catch(e){info('Ce code n\'est pas reconnu : il doit commencer par MB1:')}
+}
+
+panneau.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.o){onglet=b.dataset.o;info('');rafraichir();return}
+  const a=b.dataset.a, r=reglageDe(choisi);
+  if(a==='fin')sortir();
+  if(a==='plier'){const p=panneau.classList.toggle('plie');b.textContent=p?'▢':'—';b.setAttribute('aria-label',p?'Rouvrir le panneau':'Réduire le panneau')}
+  if(a==='place'){place=['haut','gauche'].includes(panneau.dataset.ou)?1:-1;placer()}
+  if(a==='moins'||a==='plus'){regler(choisi,{...r,s:r.s+(a==='plus'?.05:-.05)});sauver()}
+  if(a==='remettre'){delete MOD[cle()][choisi];sauver();appliquer();contours();rafraichir();info('Objet remis comme avant.')}
+  if(a==='tout'){
+    if(!confirmer){b.textContent='Confirmer ?';confirmer=setTimeout(()=>{confirmer=0;b.textContent='Tout remettre'},3000);return}
+    clearTimeout(confirmer);confirmer=0;b.textContent='Tout remettre';MOD[cle()]={};MOD.son={};sauver();appliquer();contours();rafraichir();info('Tout est remis comme avant.');
+  }
+  if(a==='piste'){basculerMusique();rafraichir()}
+  if(a==='choisir')$('fichier').click();
+  if(a==='tester')tester();
+  if(a==='copier')copier();
+  if(a==='coller')coller();
+});
+
+/* plateau d'exemple bien rempli, pour régler avec tout sous les yeux ; la partie en cours est mise de côté */
+function entrer(){
+  if(enReglage)return;
+  fermerMenu();clearInterval(attente);
+  if(busy){dit('Le mode réglage s\'ouvre à la fin du tour.');attente=setInterval(()=>{if(!busy){clearInterval(attente);entrer()}},250);return}
+  sauve={S:S&&JSON.parse(JSON.stringify(S)),voile:document.querySelector('.voile.on')?.id||null,humeur:humB};
+  gen++;enReglage=true;viderTablette();
+  S={manche:3,gp:0,gl:0,score:0,bourse:20,serie:0,iP:1,iL:1,id:0,plateaux:1,cartes:['♥','♠','♦','♣'],tour:'p',double:false,passe:false,fin:null,briquetP:1,briquetL:1};
+  S.verres=[...Array(6)].map((_,i)=>({id:++S.id,alc:i%2===0}));S.sel=S.verres[1].id;
+  vus.clear();cartesAvant=0;lunesAvant={jL:1,jP:1};$('stage').classList.remove('tangue');
+  voile(null);humeur('confiant');rendre();dit('Mode réglage : touchez un objet.');
+  poignees.hidden=panneau.hidden=false;place=null;info('');rafraichir();
+  setTimeout(()=>{contours();placer()},750);contours();placer();
+}
+function sortir(){
+  if(!enReglage)return;
+  enReglage=false;gen++;busy=false;essai=false;sauver();poignees.hidden=panneau.hidden=true;
+  viderTablette();document.querySelectorAll('.grosplan').forEach(x=>x.remove());
+  S=sauve.S;scoreVu=0;
+  if(S){
+    vus.clear();S.verres.forEach(v=>vus.add(v.id));cartesAvant=S.cartes.length;lunesAvant={jL:S.iL,jP:S.iP};
+    voile(sauve.voile);
+    if(S.fin)ecranFin();else{humeur(sauve.humeur);rendre();dit(S.msg||'À vous de jouer.')}
+  }else{
+    for(const i of ['plateau','main','jL','jP','reste','manche','record','msg'])$(i).innerHTML='';
+    $('bourse').textContent='0';for(const i of ['boire','servir','briquet','changer'])$(i).disabled=false;
+    voile(sauve.voile||'ecranAccueil');humeur('confiant');
+  }
+}
+$('reglage').onclick=$('voirReglage').onclick=entrer;
+addEventListener('resize',()=>{appliquer();if(enReglage){contours();placer()}});
+appliquer();
+
+
 /* reprend la partie si la page est rechargée par une mise à jour */
 function demarrer(d){
   if(!d||!d.S)return;S=d.S;S.bourse??=20;S.serie??=0;humeur(S.mood||'confiant');dit(S.msg||'');voile(null);
   if(S.fin){rendre();ecranFin()}else if(S.tour==='l')tourLucien();else rendre();
 }
-window.claude?.hot?.snapshot?.(()=>({S}));
+window.claude?.hot?.snapshot?.(()=>({S:enReglage?sauve.S:S}));
 window.claude?.hot?.ready?window.claude.hot.ready(demarrer):demarrer(window.claude?.hot?.data);
 </script>
 </body>
