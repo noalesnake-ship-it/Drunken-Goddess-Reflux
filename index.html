@@ -2,16 +2,16 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover">
 <title>Minuit Bleu</title>
-<meta name="claude:search" content="Minuit Bleu est un jeu de cartes et de verres pour PC, au décor gothique bleu nuit. On boit ou on sert des petits verres bleus à Lucien, on vérifie leur contenu au briquet et on joue des cartes pour marquer des points.">
+<meta name="claude:search" content="Minuit Bleu est un jeu de cartes et de verres pour PC et mobile, au décor gothique bleu nuit, avec des mains gantées pour valider, des pièces et des fioles qui valent 1 ou 9. On boit ou on sert des petits verres bleus à Lucien, on vérifie leur contenu au briquet et on joue des cartes pour marquer des points.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Cinzel+Decorative:wght@900&family=Cormorant+Garamond:wght@500;700&display=swap">
 <style>
 /* palette : nuit, saphir, laiton, bougie, parchemin · scène fixe 1280×720 mise à l'échelle */
 :root{color-scheme:dark;--nuit:#05071a;--saphir:#2aa8ff;--glace:#cdeeff;--laiton:#d2ae62;--texte:#eef2ff;--parchemin:#f4ecd8;
 --titre:"Cinzel",Georgia,serif;--grand:"Cinzel Decorative","Cinzel",Georgia,serif;--corps:"Cormorant Garamond",Georgia,serif}
 html,body{height:100%;margin:0;overflow:hidden;background:var(--nuit);color:var(--texte);font:600 19px/1.3 var(--corps)}
-#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;overflow:hidden;transform-origin:center}
+#stage{position:fixed;left:50%;top:50%;width:1280px;height:720px;overflow:hidden;overflow:clip;transform-origin:center}
 button{font:700 18px var(--corps);color:var(--texte);background:linear-gradient(#25348a,#131c50 55%,#0c1236);border:1px solid var(--laiton);border-radius:6px;padding:10px 18px;cursor:pointer;box-shadow:inset 0 0 0 3px #080d2c,inset 0 0 0 4px #d2ae6266,0 4px 10px #0008;transition:transform .15s,box-shadow .2s,filter .2s;text-shadow:0 1px 2px #000}
 button:hover:not(:disabled){transform:translateY(-2px);filter:brightness(1.3);box-shadow:inset 0 0 0 3px #080d2c,inset 0 0 0 4px var(--laiton),0 0 18px #2aa8ff99}
 button:active:not(:disabled){transform:translateY(1px)}
@@ -30,7 +30,7 @@ canvas#fx{z-index:8;pointer-events:none}
 #arche .gemme{animation:gemme 2.8s ease-in-out infinite}
 @keyframes gemme{50%{fill:#bff0ff}}
 #comptoir{position:absolute;left:0;top:450px;width:1280px;height:270px;border-top:3px solid #f2d68e;box-shadow:0 -10px 34px #000a,inset 0 7px 0 #7a5a26,inset 0 10px 0 #2a1708;
-background:radial-gradient(ellipse 520px 90px at 50% 40px,#3f8cff33,#0000),repeating-linear-gradient(90deg,#0000 0 213px,#0009 213px 215px,#ffffff0d 215px 216px),repeating-linear-gradient(181deg,#ffffff07 0 2px,#0000 2px 9px,#0003 9px 11px,#0000 11px 17px),linear-gradient(#4a2b2f,#271624 45%,#0e0914)}
+background:radial-gradient(ellipse 520px 90px at 50% 40px,#3f8cff33,#0000),repeating-linear-gradient(90deg,#0000 0 213px,#0009 213px 215px,#ffffff0d 215px 216px),repeating-linear-gradient(181deg,#ffffff07 0 2px,#0000 2px 9px,#0003 9px 11px,#0000 11px 17px),linear-gradient(#152a75,#0d1a52 45%,#050a26)}
 
 .ardoise{position:absolute;background:linear-gradient(#141d52ee,#080c28ee);border:1px solid var(--laiton);border-radius:10px;padding:10px 16px;box-shadow:inset 0 0 0 3px #070b22,inset 0 0 0 4px #d2ae6255,0 6px 18px #000a}
 .ardoise h2{margin:0 0 5px;font:800 17px var(--titre);letter-spacing:.05em;color:#f3dca2}
@@ -82,19 +82,22 @@ background:radial-gradient(ellipse 520px 90px at 50% 40px,#3f8cff33,#0000),repea
 #main .carte.entre{animation:donne .65s cubic-bezier(.3,1.4,.5,1) backwards}
 @keyframes donne{from{opacity:0;transform:translate(180px,50px) rotateY(180deg) rotate(30deg)}}
 .carte b{font-size:30px;line-height:1}
-.carte b.rouge{color:#a3173a}
+.carte b.rouge{color:#1565d8}
 .carte strong{font-size:15px;line-height:1.05;text-align:center}
 .carte em{font:600 13px/1.05 var(--corps)}
 .fantome.carte{display:flex}
-#actions{position:absolute;right:28px;top:478px;width:232px;display:flex;flex-direction:column;gap:12px}
-#actions button{padding:14px;font-size:21px}
+#actions{position:absolute;right:22px;top:464px;width:262px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#actions button{display:flex;flex-direction:column;align-items:center;justify-content:space-between;height:122px;padding:6px 2px;font-size:18px;touch-action:manipulation}
+#actions svg{width:84px;height:84px;overflow:visible;transition:transform .2s cubic-bezier(.3,1.8,.5,1)}
+#actions button:hover:not(:disabled) svg,#actions button:active:not(:disabled) svg{transform:translateY(-7px) rotate(-6deg) scale(1.12)}
+#actions span{white-space:nowrap}
 #actions button:not(:disabled){animation:invite 2.2s ease-in-out infinite}
 @keyframes invite{50%{border-color:#fff2c4}}
 #aide{position:absolute;right:28px;top:690px;width:240px;text-align:right;font-size:15px;color:#b9c4f0}
 
 #eclair{position:absolute;inset:0;pointer-events:none;z-index:4;opacity:0}
 #eclair.alcool{animation:eclair .9s ease-out;background:radial-gradient(ellipse at center,#0000 30%,#2a7bffcc)}
-#eclair.lucien{animation:eclair .7s ease-out;background:radial-gradient(ellipse 260px 300px at 50% 30%,#ff3b5288,#0000)}
+#eclair.lucien{animation:eclair .7s ease-out;background:radial-gradient(ellipse 260px 300px at 50% 30%,#7fc8ff88,#0000)}
 @keyframes eclair{15%{opacity:1}}
 
 .voile{position:absolute;inset:0;background:radial-gradient(ellipse at 30% 45%,#1a2a7ae8,#05071af4 70%);display:none;z-index:5;align-items:center;justify-content:center;gap:56px}
@@ -112,20 +115,104 @@ background:radial-gradient(ellipse 520px 90px at 50% 40px,#3f8cff33,#0000),repea
 .voile ul{padding-left:20px}
 .voile button{margin:14px 14px 0 0;font:800 21px var(--titre);padding:13px 34px}
 #stage.calme *{animation:none!important;transition:none!important}
+
+/* ---------- scène, table, mains, pièces, tablette ---------- */
+button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#scene{position:absolute;left:0;top:0;width:1280px;height:720px}
+#tapis{position:absolute;left:316px;top:44px;width:648px;height:86px;border-radius:14px;border:2px solid var(--laiton);background:radial-gradient(ellipse at 50% 45%,#1c3a9c,#0b1750 75%);box-shadow:inset 0 0 0 4px #0b1750,inset 0 0 0 5px #d2ae6288,0 6px 14px #000a}
+#tapis::after{content:"";position:absolute;inset:10px 14px;border:1.5px dashed #d2ae6266;border-radius:8px}
+#purse{display:flex;align-items:center;gap:10px}
+#ecu svg{display:block;width:34px;height:34px}
+#bourse{font:800 36px var(--titre);color:#ffe29a;text-shadow:0 0 16px #d2ae62aa}
+#record{font-size:16px}
+.fantome.piece{width:34px;height:34px}.fantome.piece svg{width:34px;height:34px;filter:drop-shadow(0 0 6px #ffd76a)}
+.fantome.balai{width:200px;height:260px}
+.gant{filter:drop-shadow(0 4px 6px #0009)}
+
+#tablette{position:absolute;left:calc(50% - 250px);width:500px;top:0;height:278px;z-index:4;pointer-events:none;visibility:hidden;transform:translateY(-520px)}
+#tablette.on{visibility:visible;transform:none;animation:tombe .55s cubic-bezier(.3,1.35,.6,1)}
+#tablette.part{visibility:visible;transform:translateY(-520px);transition:transform .4s ease-in}
+@keyframes tombe{from{transform:translateY(-520px)}}
+#tablette .chaine{position:absolute;top:0}
+#tablette .chaine:nth-of-type(1){left:14px}#tablette .chaine:nth-of-type(2){right:14px}
+#tablette .planche{position:absolute;left:0;right:0;bottom:0;height:20px;border-radius:5px;border:2px solid var(--laiton);background:linear-gradient(#2a47a8,#101f5e 55%,#08102f);box-shadow:0 10px 24px #000c}
+#tablette .fioles{position:absolute;left:44px;right:44px;bottom:19px;display:flex;justify-content:center;align-items:flex-end;gap:5px}
+#tablette .fioles span{display:flex;min-width:0;animation:pose .45s cubic-bezier(.3,1.8,.5,1) backwards;filter:drop-shadow(0 0 10px #2aa8ff88)}
+#tablette .fioles svg{max-width:100%}
+@keyframes pose{from{opacity:0;transform:translateY(-44px) rotate(-12deg)}}
+#tablette .ticket{position:absolute;left:105px;right:105px;top:calc(100% + 8px);display:flex;flex-direction:column;align-items:center;padding:6px 12px 14px;background:var(--parchemin);color:#0f1c55;font:700 19px/1.2 var(--corps);filter:drop-shadow(0 8px 10px #000b);clip-path:polygon(0 0,100% 0,100% 92%,95% 100%,90% 92%,85% 100%,80% 92%,75% 100%,70% 92%,65% 100%,60% 92%,55% 100%,50% 92%,45% 100%,40% 92%,35% 100%,30% 92%,25% 100%,20% 92%,15% 100%,10% 92%,5% 100%,0 92%)}
+#tablette .ticket b{font:800 17px var(--titre);letter-spacing:.06em;border-bottom:2px dashed #0f1c5555;width:100%;text-align:center;padding-bottom:3px}
+#tablette .ticket strong{display:flex;align-items:center;gap:8px;font:800 30px var(--titre)}
+#tablette .ticket svg{width:30px;height:30px}
+
+#menu{display:none;position:absolute;left:24px;top:628px;width:262px;height:74px;font-size:28px;z-index:10}
+#stage.compact #menu{display:block}
+#stage.compact #outils{display:none}
+#stage.compact #outils.ouvert{display:grid;left:50%;top:50%;transform:translate(-50%,-50%);width:600px;gap:16px;padding:26px;z-index:9;background:#081140f7;border:2px solid var(--laiton);border-radius:16px;box-shadow:0 0 0 2000px #000a}
+#stage.compact #outils.ouvert button{font-size:27px;padding:20px 6px;white-space:normal}
+#stage.compact #menu[aria-expanded=true]{z-index:10}
+#stage.compact .ardoise h2{font-size:20px}
+#stage.compact #reste,#stage.compact #record,#stage.compact #manche{font-size:20px}
+#stage.compact #actions button{font-size:22px}
+#stage.compact .carte strong{font-size:18px}#stage.compact .carte em{font-size:16px}
+#stage.compact #bulle{left:190px;width:900px;top:398px}
+#stage.compact #bulle span{font-size:24px}
+#stage.compact .verre small{font-size:18px}
+@media (hover:none){#actions button span{pointer-events:none}}
+
+/* ---------- téléphone tenu debout : 720×1280 ---------- */
+.portrait canvas#fx{width:720px;height:1280px}
+.portrait #scene{left:-280px;top:140px}
+.portrait #comptoir{height:694px}
+.portrait #tapis{left:298px;top:58px;width:684px;height:122px}
+.portrait .ardoise{top:6px;padding:7px 12px;box-sizing:border-box;height:158px}
+.portrait #zoneL{left:8px;width:206px}
+.portrait #zoneS{left:222px;right:auto;width:276px}
+.portrait #zoneP{left:506px;top:10px;width:206px}
+.portrait .ardoise h2{font-size:17px}
+.portrait #zoneL h2,.portrait #zoneP h2{height:46px;line-height:1.3}
+.portrait .jauge{gap:8px}
+.portrait #zoneL,.portrait #zoneS,.portrait #zoneP{top:6px}
+.portrait .ardoise{z-index:4}
+.portrait #zoneS #reste{font-size:17px}
+.portrait #bulle,#stage.portrait.compact #bulle{left:14px;width:692px;top:536px}
+.portrait #plateau{left:0;top:658px;width:720px;height:112px}
+.portrait #main{left:0;top:800px;width:720px;height:160px;gap:18px}
+.portrait .carte{width:126px;height:156px}
+.portrait .carte b{font-size:42px}.portrait .carte strong{font-size:20px}.portrait .carte em{font-size:17px}
+.portrait #actions{left:14px;right:auto;top:986px;width:692px;grid-template-columns:repeat(4,1fr);gap:10px}
+.portrait #actions button{height:172px;font-size:22px}
+.portrait #actions svg{width:124px;height:124px}
+.portrait #menu{left:14px;top:1178px;width:692px;height:80px}
+.portrait:not(.compact) #outils{left:40px;top:1176px;width:640px;grid-template-columns:1fr 1fr 1fr}
+.portrait .voile{flex-direction:column;gap:30px}
+.portrait .voile .texte{width:640px;text-align:center}
+.portrait .voile p,.portrait .voile li{font-size:29px}
+.portrait .voile li{text-align:left}
+.portrait .voile h1{font-size:70px}
+.portrait .voile button{font-size:29px;padding:20px 44px}
+.portrait #ecranRegles>div{width:650px!important}
+.portrait #tablette{left:20px;width:680px}
+.portrait #tablette .fioles{transform:scale(1.25);transform-origin:50% 100%;left:100px;right:100px}
+.portrait #tablette .ticket{left:110px;right:110px;font-size:27px}
+.portrait #tablette .ticket b{font-size:23px}.portrait #tablette .ticket strong{font-size:44px}.portrait #tablette .ticket svg{width:44px;height:44px}
 </style>
 </head>
 <body>
 <main id="stage">
 
+<div id="scene">
 <canvas id="fond" aria-hidden="true"></canvas><canvas id="vie" aria-hidden="true"></canvas>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gLiq" x1="0" x2="1"><stop offset="0" stop-color="#0a45c2"/><stop offset=".35" stop-color="#37b6ff"/><stop offset=".62" stop-color="#1784f0"/><stop offset="1" stop-color="#0a2f8f"/></linearGradient><linearGradient id="gVerre" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset=".4" stop-color="#fff" stop-opacity=".03"/><stop offset="1" stop-color="#bfe6ff" stop-opacity=".25"/></linearGradient><radialGradient id="gHalo"><stop offset="0" stop-color="#2aa8ff" stop-opacity=".75"/><stop offset="1" stop-color="#2aa8ff" stop-opacity="0"/></radialGradient></defs></svg>
 <div id="lucien"></div>
 <svg id="arche" width="388" height="472" viewBox="-14 -14 388 472" aria-hidden="true"><defs><linearGradient id="or" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbe7a8"/><stop offset=".3" stop-color="#b98f3f"/><stop offset=".55" stop-color="#fff0bd"/><stop offset=".8" stop-color="#8d6828"/><stop offset="1" stop-color="#e8c97c"/></linearGradient></defs><g fill="none" stroke="url(#or)"><path d="M0 458V175C0 95 85 35 180 0C275 35 360 95 360 175V458" stroke-width="9"/><path d="M-9 458V172C-7 88 82 25 180 -11C278 25 367 88 369 172V458" stroke-width="2"/><path d="M9 458V178C10 102 90 44 180 10C270 44 350 102 351 178V458" stroke-width="1.5"/></g><g fill="#2aa8ff" stroke="#fbe7a8" stroke-width="2"><path class="gemme" d="M180 -13L190 1L180 17L170 1Z"/><circle class="gemme" cx="0" cy="175" r="8"/><circle class="gemme" cx="360" cy="175" r="8"/><circle class="gemme" cx="0" cy="340" r="5"/><circle class="gemme" cx="360" cy="340" r="5"/></g></svg>
-<div id="comptoir"></div>
+<div id="comptoir"><div id="tapis"></div></div>
+</div>
+<div id="tablette" aria-live="polite"></div>
 <div id="eclair"></div>
 
 <section class="ardoise" id="zoneL"><h2>Ivresse de Lucien</h2><div class="jauge" id="jL"></div></section>
-<section class="ardoise" id="zoneS"><h2>Points</h2><div id="score">0</div><div id="manche"></div><div id="record"></div><div id="reste"></div></section>
+<section class="ardoise" id="zoneS"><h2>Vos pièces</h2><div id="purse"><i id="ecu"></i><span id="bourse">0</span></div><div id="manche"></div><div id="record"></div><div id="reste"></div></section>
 <section class="ardoise" id="zoneP"><h2>Votre ivresse</h2><div class="jauge" id="jP"></div></section>
 <div id="bulle" aria-live="polite"><span id="msg"></span></div>
 <div id="outils"><button id="musique">Musique : du jeu</button><button id="choisir">Choisir ma musique</button><input type="file" id="fichier" accept="audio/*" hidden><button id="anim"></button><button id="son">Bruitages : activés</button><button id="plein">Plein écran</button><button id="accueil">Accueil</button></div>
@@ -133,8 +220,8 @@ background:radial-gradient(ellipse 520px 90px at 50% 40px,#3f8cff33,#0000),repea
 <div id="plateau"></div>
 
 <div id="main"></div>
-<div id="actions"><button id="boire">Boire (B)</button><button id="servir">Servir à Lucien (S)</button><button id="briquet">Briquet (F)</button></div>
-<div id="aide">1 à 6 : choisir un verre</div>
+<div id="actions"><button id="boire"></button><button id="servir"></button><button id="briquet"></button><button id="changer"></button></div>
+<button id="menu" aria-expanded="false">☰ Menu</button>
 
 <section class="voile on" id="ecranAccueil"><div class="cadre" id="cadreA"></div><div class="texte">
 <h1><span id="titre">Minuit Bleu</span></h1>
@@ -145,9 +232,10 @@ background:radial-gradient(ellipse 520px 90px at 50% 40px,#3f8cff33,#0000),repea
 <h1 style="font-size:40px">Les règles</h1>
 <ul>
 <li>Choisissez un verre, puis buvez-le ou servez-le à Lucien.</li>
-<li>Vous buvez du sirop : +50 points et vous rejouez. Sinon, la main passe.</li>
-<li>Lucien boit de l'alcool que vous servez : +100 points.</li>
-<li>Briquet, une fois par plateau : l'alcool brûle avec une flamme bleue, le sirop ne brûle pas.</li>
+<li>Vous buvez du sirop : 11 fioles et vous rejouez. Sinon, la main passe.</li>
+<li>Lucien boit de l'alcool que vous servez : 19 fioles. Deux réussites de suite ×1,5, trois ×2.</li>
+<li>Une grande fiole vaut 9, une petite vaut 1. Les fioles se changent en pièces.</li>
+<li>Briquet : l'alcool brûle en bleu. Un essai par plateau, recharge à 9 pièces. Changer le plateau coûte 12 pièces.</li>
 <li>♠ Double dose : le prochain alcool compte pour deux. ♥ Verre d'eau : votre ivresse baisse de 1. ♦ Au seau : jette le verre choisi. ♣ Diversion : Lucien passe son prochain tour.</li>
 <li>Quatre lunes pleines et on s'écroule. Le premier à gagner deux manches remporte la nuit.</li>
 </ul>
@@ -296,7 +384,7 @@ function reagir(k){
   if(k==='surpris')part({f:'exclam',x:x2+80,y:y2-70,vy:-18,vie:1.1,r:46});
   if(k==='colere')for(const[dx,dy]of[[82,-70],[-96,-46]])part({f:'veine',x:x2+dx,y:y2+dy,vie:1.2,r:24});
   if(k==='malicieux'){part({f:'etoile',x:x2+14,y:y2-6,vie:.9,r:30,c:'#fff'});eclat(x2+14,y2-6,6,'#9fd8ff',70)}
-  if(k==='determine')for(let i=0;i<28;i++){const a=hasard(0,6.283);part({f:'trait',x:640+Math.cos(a)*200,y:225+Math.sin(a)*240,vx:-Math.cos(a)*320,vy:-Math.sin(a)*320,vie:.35,r:hasard(20,55),a,c:'#cfe9ff'})}
+  if(k==='determine')for(let i=0;i<28;i++){const a=hasard(0,6.283);part({f:'trait',x:surLui(.5,.45)[0]+Math.cos(a)*200,y:surLui(.5,.45)[1]+Math.sin(a)*240,vx:-Math.cos(a)*320,vy:-Math.sin(a)*320,vie:.35,r:hasard(20,55),a,c:'#cfe9ff'})}
 }
 function humeur(k){
   if(k!==humB){humA=humB;humB=k;tMix=maintenant}
@@ -324,7 +412,7 @@ function halo(g,x,y,r,c){const d=g.createRadialGradient(x,y,0,x,y,r);d.addColorS
 function vitrail(g,x,y,l,h,alea){
   g.save();ogive(g,x,y-10,l+22,h+10);g.fillStyle=degrade(g,x-l/2,0,x+l/2,0,'#232c63','#3a4689','#1b2250');g.fill();
   ogive(g,x,y,l,h);g.fillStyle=degrade(g,0,y,0,y+h,'#1b6fd0','#12358c','#0a1650');g.fill();g.clip();
-  const teintes=['#2aa7ff','#1c5fd6','#4fd4e0','#5b4bd0','#0f8fa8','#2340a8'];
+  const teintes=['#2aa7ff','#1c5fd6','#4fd4e0','#2f66d8','#0f8fa8','#2340a8'];
   for(let j=0;j<h/26+1;j++)for(let i=-1;i<6;i++){
     const cx=x-l/2+i*l/5+(j%2)*l/10, cy=y+j*26;
     g.beginPath();g.moveTo(cx,cy-18);g.lineTo(cx+l/10,cy);g.lineTo(cx,cy+18);g.lineTo(cx-l/10,cy);g.closePath();
@@ -412,7 +500,7 @@ function etoile(g,x,y,r,c,a){
   g.quadraticCurveTo(x,y,x+r,y);g.quadraticCurveTo(x,y,x,y+r);g.quadraticCurveTo(x,y,x-r,y);g.quadraticCurveTo(x,y,x,y-r);g.fill();g.restore();
 }
 function dessinerParticules(dt){
-  const g=gx;g.clearRect(0,0,1280,720);
+  const g=gx;g.clearRect(0,0,fx.width/1.5,fx.height/1.5);
   for(let i=P.length-1;i>=0;i--){
     const p=P[i];p.t+=dt;if(p.t>=p.vie){P.splice(i,1);continue}
     if(p.t<0)continue;
@@ -426,7 +514,7 @@ function dessinerParticules(dt){
     else if(p.f==='feu'){g.globalCompositeOperation='lighter';g.fillStyle=p.c;g.beginPath();g.ellipse(p.x,p.y,p.r*k,p.r*1.8*k,0,0,7);g.fill()}
     else if(p.f==='trait'){g.strokeStyle=p.c;g.lineWidth=2;g.beginPath();g.moveTo(p.x,p.y);g.lineTo(p.x+Math.cos(p.a)*p.r,p.y+Math.sin(p.a)*p.r);g.stroke()}
     else if(p.f==='texte'||p.f==='exclam'){const s=p.r*(1+Math.max(0,.18-p.t)*2.5);g.font=`800 ${s}px Cinzel,Georgia,serif`;g.textAlign='center';g.lineWidth=5;g.strokeStyle='#070a1c';const m=p.f==='exclam'?'!':p.m;g.strokeText(m,p.x,p.y);g.fillStyle=p.c==='#bfe6ff'?'#ffe08a':p.c;g.fillText(m,p.x,p.y)}
-    else if(p.f==='veine'){g.translate(p.x,p.y);const s=1+Math.sin(p.t*18)*.12;g.scale(s,s);g.strokeStyle='#ff3b52';g.lineWidth=5;g.lineCap='round';for(let q=0;q<4;q++){g.rotate(Math.PI/2);g.beginPath();g.arc(p.r*.75,p.r*.75,p.r*.55,Math.PI*1.02,Math.PI*1.48);g.stroke()}}
+    else if(p.f==='veine'){g.translate(p.x,p.y);const s=1+Math.sin(p.t*18)*.12;g.scale(s,s);g.strokeStyle='#49c6ff';g.lineWidth=5;g.lineCap='round';for(let q=0;q<4;q++){g.rotate(Math.PI/2);g.beginPath();g.arc(p.r*.75,p.r*.75,p.r*.55,Math.PI*1.02,Math.PI*1.48);g.stroke()}}
     else{g.fillStyle=p.c;g.beginPath();g.arc(p.x,p.y,p.r*k,0,7);g.fill()}
     g.restore();
   }
@@ -452,22 +540,23 @@ function fantome(el,html,classe){
 /* le verre s'envole vers celui qui le boit, se renverse et se vide */
 function boireVerre(el,qui){
   if(!anime||!el)return;
-  const[d,p]=fantome(el,verreSVG(),'');el.style.visibility='hidden';
-  const dx=640-p.cx, dy=(qui==='l'?318:545)-p.cy;
+  const[d,p]=fantome(el,verreTenu(),'');el.style.visibility='hidden';
+  const st=$('stage'), [lx,ly]=surLui(.5,.68), dx=(qui==='l'?lx:st.offsetWidth/2)-p.cx, dy=(qui==='l'?ly:st.offsetHeight*.74)-p.cy;
   const images=qui==='l'
     ?[{transform:'none'},{transform:`translate(${dx*.55}px,${dy-70}px) rotate(-12deg) scale(1.15)`,offset:.35},{transform:`translate(${dx}px,${dy}px) scale(1.1)`,offset:.55},{transform:`translate(${dx+8}px,${dy-14}px) rotate(-78deg) scale(1.1)`,offset:.85},{transform:`translate(${dx+8}px,${dy-14}px) rotate(-95deg) scale(.9)`,opacity:0}]
-    :[{transform:'none'},{transform:`translate(${dx}px,${dy-90}px) scale(2.1)`,offset:.45},{transform:`translate(${dx}px,${dy}px) rotate(105deg) scale(2.7)`,offset:.82},{transform:`translate(${dx}px,${dy+60}px) rotate(120deg) scale(3.1)`,opacity:0}];
+    :[{transform:'none'},{transform:`translate(${dx}px,${dy-90}px) scale(2.1)`,offset:.45},{transform:`translate(${dx}px,${dy}px) rotate(105deg) scale(2.7)`,opacity:1,offset:.82},{transform:`translate(${dx}px,${dy+60}px) rotate(120deg) scale(3.1)`,opacity:0}];
   d.animate(images,{duration:1000,easing:'ease-in-out',fill:'forwards'}).onfinish=()=>d.remove();
+  if(qui==='l')d.querySelectorAll('.gant').forEach(g=>g.animate([{opacity:1},{opacity:1,offset:.5},{opacity:0,offset:.65},{opacity:0}],{duration:1000,fill:'forwards'}));
   d.querySelector('.liq').animate([{transform:'scaleY(1)'},{transform:'scaleY(1)',offset:.55},{transform:'scaleY(.05)',offset:.9},{transform:'scaleY(.05)'}],{duration:1000,fill:'forwards'});
 }
 function effetBoisson(qui,alcool){
   if(!anime)return;
-  const[x,y]=qui==='l'?[640,330]:[640,540];
+  const[x,y]=qui==='l'?surLui(.5,.7):[$('stage').offsetWidth/2,pos($('plateau')).cy];
   if(alcool){
     eclat(x,y,26,'#59c7ff',240);
     const f=$('eclair');f.className='';void f.offsetWidth;f.className=qui==='p'?'alcool':'lucien';
     $('stage').animate(im_('translate(-50%,-50%)'+' scale('+$('stage').dataset.k+')',`translate(calc(-50% - 12px),-50%) scale(${$('stage').dataset.k})`,`translate(calc(-50% + 10px),calc(-50% + 5px)) scale(${$('stage').dataset.k})`,`translate(calc(-50% - 6px),-50%) scale(${$('stage').dataset.k})`,`translate(-50%,-50%) scale(${$('stage').dataset.k})`),{duration:qui==='p'?520:300});
-  }else eclat(x,y,14,'#ffc3e6',130);
+  }else eclat(x,y,14,'#cdeeff',130);
 }
 /* le briquet passe sous le verre : flamme bleue ou simple fumée */
 function allumer(el,alcool){
@@ -481,12 +570,12 @@ function allumer(el,alcool){
 function jouerCarte(el){
   if(!anime||!el)return;
   const[d,p]=fantome(el,el.innerHTML,'carte vole');
-  const dx=640-p.cx,dy=300-p.cy;
+  const[lx,ly]=surLui(.5,.6),dx=lx-p.cx,dy=ly-p.cy;
   d.animate([{transform:'none'},{transform:`translate(${dx}px,${dy}px) scale(1.8) rotateY(360deg)`,offset:.55},{transform:`translate(${dx}px,${dy-8}px) scale(1.9) rotateY(360deg)`,offset:.8},{transform:`translate(${dx}px,${dy-30}px) scale(2.4) rotateY(360deg)`,opacity:0}],{duration:1100,easing:'ease-out',fill:'forwards'}).onfinish=()=>{d.remove();eclat(640,280,30,'#ffe08a',260)};
 }
 function annoncerPoints(n,x,y){part({f:'texte',m:'+'+n,x,y,vy:-55,vie:1.5,r:38,c:'#ffe08a'})}
-function fete(){const c=['#59c7ff','#ffe08a','#c9a75c','#7ee0d0','#ffffff'];for(let i=0;i<190;i++)part({f:'confetti',x:hasard(0,1280),y:hasard(-60,-10),vx:hasard(-40,40),vy:hasard(60,190),g:40,va:hasard(-7,7),a:hasard(0,6),vie:hasard(2.6,4.6),r:hasard(4,8),c:c[i%c.length],t:-hasard(0,1.4)})}
-function cendres(){for(let i=0;i<90;i++)part({f:'fumee',x:hasard(0,1280),y:hasard(720,780),vx:hasard(-18,18),vy:hasard(-110,-35),vie:hasard(2,4),r:hasard(5,14),c:'#5a1a3a',t:-hasard(0,1.6)})}
+function fete(){const c=['#59c7ff','#ffe08a','#c9a75c','#7ee0d0','#ffffff'];for(let i=0;i<190;i++)part({f:'confetti',x:hasard(0,$('stage').offsetWidth),y:hasard(-60,-10),vx:hasard(-40,40),vy:hasard(60,190),g:40,va:hasard(-7,7),a:hasard(0,6),vie:hasard(2.6,4.6),r:hasard(4,8),c:c[i%c.length],t:-hasard(0,1.4)})}
+function cendres(){for(let i=0;i<90;i++)part({f:'fumee',x:hasard(0,$('stage').offsetWidth),y:$('stage').offsetHeight+hasard(0,60),vx:hasard(-18,18),vy:hasard(-110,-35),vie:hasard(2,4),r:hasard(5,14),c:'#14296b',t:-hasard(0,1.6)})}
 
 /* ---------- boucle ---------- */
 let avant=0;
@@ -498,6 +587,75 @@ function boucle(ms){
   dessinerAmbiance(t,dt);dessinerParticules(dt);
 }
 requestAnimationFrame(boucle);
+
+/* ================= mains gantées, pièces, tablette et mise en page ================= */
+const doigt=(d,w)=>`<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="${d}" stroke="#141a38" stroke-width="${w+5}"/><path d="${d}" stroke="#aab1c4" stroke-width="${w}"/><path d="${d}" stroke="#e8ebf4" stroke-width="${w*.24}" opacity=".6" transform="translate(${-w*.17} ${-w*.14})"/></g>`;
+const paume=d=>`<path d="${d}" fill="#aab1c4" stroke="#141a38" stroke-width="3" stroke-linejoin="round"/>`;
+const couture=d=>`<path d="${d}" fill="none" stroke="#5d6482" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="3 3"/>`;
+const manchette=(x,y,a)=>`<g transform="translate(${x} ${y}) rotate(${a})"><path d="M-21 0H21L27 20H-27Z" fill="#1747c4" stroke="#141a38" stroke-width="3" stroke-linejoin="round"/><path d="M-22.5 5H22.5" stroke="#d2ae62" stroke-width="2.5"/><circle cx="13" cy="13" r="3.6" fill="#f2d68e" stroke="#141a38" stroke-width="1.5"/></g>`;
+const lune=(x,y,r)=>`<path d="M${x+r*.25} ${y-r*.62}A${r*.68} ${r*.68} 0 1 0 ${x+r*.25} ${y+r*.62}A${r*.5} ${r*.62} 0 1 1 ${x+r*.25} ${y-r*.62}Z" fill="#6b4d1f"/>`;
+const pieceSVG=`<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.5" fill="url(#or)" stroke="#4a3416" stroke-width="2"/><circle cx="20" cy="20" r="13.5" fill="none" stroke="#6b4d1f" stroke-width="1.3" stroke-dasharray="2 2.4"/>${lune(19,20,13)}</svg>`;
+
+const ICONES={
+  boire:doigt('M72 33L27 31',12)+doigt('M74 46L24 46',12)+doigt('M72 59L31 60',11)
+    +`<path d="M31 13H65L60 67H36Z" fill="#cdeeff33" stroke="#eaf6ff" stroke-width="2.5"/><path d="M33.5 28H62.5L59 64H37Z" fill="url(#gLiq)"/>`
+    +paume('M63 29Q86 32 85 57Q84 76 72 83L52 82Q52 69 62 62Q69 48 63 29Z')+doigt('M67 75Q52 68 41 56',13)+couture('M75 40Q80 56 72 72')+manchette(62,80,-12),
+  servir:paume('M34 82Q26 66 32 55Q38 46 50 48L68 52Q78 58 74 70L70 82Z')+doigt('M43 57L41 15',14)+doigt('M55 57L56 47',13)+doigt('M65 60L68 52',12)+doigt('M71 67L75 62',10)+doigt('M35 72Q41 62 57 65',13)+couture('M48 76L66 76')+manchette(52,80,0),
+  briquet:`<rect x="37" y="29" width="22" height="44" rx="4" fill="url(#or)" stroke="#141a38" stroke-width="2.5"/><rect x="39" y="21" width="17" height="10" rx="2" fill="#8d94ab" stroke="#141a38" stroke-width="2"/><path class="jet" d="M47 20C38 14 45 7 48 1C50 8 58 13 47 20Z" fill="#6fdcff"/>`
+    +paume('M60 40Q82 44 81 63Q79 81 67 84L46 84Q45 73 58 72Z')+doigt('M66 49L37 49',11)+doigt('M66 61L37 61',11)+doigt('M64 72L41 72',10)+doigt('M71 47Q68 31 55 27',11)+manchette(60,81,-8),
+  changer:paume('M32 82Q25 64 40 58L66 59Q80 65 72 82Z')+doigt('M64 68L77 56',12)+doigt('M66 77L79 68',11)+`<g transform="translate(27 8) scale(.95)"><circle cx="20" cy="20" r="18.5" fill="url(#or)" stroke="#141a38" stroke-width="2.5"/>${lune(19,20,13)}</g>`
+    +doigt('M41 67Q24 55 31 35',13)+doigt('M57 63Q74 49 63 33',13)+couture('M44 74L62 74')+manchette(52,80,0)
+};
+const icone=n=>`<svg viewBox="0 0 100 100" aria-hidden="true">${ICONES[n]}</svg>`;
+
+/* la main qui tient un verre : doigts derrière, pouce devant (repère du verre 70×94) */
+const gantArriere=doigt('M88 42L9 45',17)+doigt('M88 60L11 63',17)+doigt('M86 77L18 79',15);
+const gantAvant=paume('M62 30Q100 30 105 66Q108 98 88 114L54 112Q52 96 66 82Q76 68 70 48Z')+couture('M88 46Q98 70 84 98')
+  +doigt('M82 100Q58 90 28 70',19)
+  +`<path d="M58 112L96 110L190 300H96Z" fill="#0d1a4a" stroke="#141a38" stroke-width="3"/>`+manchette(77,108,-20);
+function verreTenu(){return `<svg width="70" height="94" viewBox="0 0 70 94" style="overflow:visible" aria-hidden="true"><g class="gant">${gantArriere}</g>${verreSVG()}<g class="gant">${gantAvant}</g></svg>`}
+
+/* la main balaie le plateau */
+function balayer(){
+  if(!anime)return;
+  const p=pos($('plateau')),d=document.createElement('div');d.className='fantome balai';
+  d.innerHTML=`<svg width="200" height="260" viewBox="0 0 100 130">${paume('M22 68Q14 46 30 36L66 38Q82 48 76 70L66 86H32Z')}${doigt('M30 42L18 12',13)}${doigt('M43 40L37 5',13)}${doigt('M56 40L56 7',13)}${doigt('M68 46L76 17',12)}${doigt('M28 70Q12 62 8 46',13)}${couture('M36 70L62 70')}<path d="M32 90H68L80 200H24Z" fill="#0d1a4a" stroke="#141a38" stroke-width="3"/>${manchette(50,84,0)}</svg>`;
+  Object.assign(d.style,{left:'0px',top:(p.y-10)+'px'});$('stage').appendChild(d);
+  const W=$('stage').offsetWidth;
+  d.animate([{transform:`translate(${W+40}px,60px) rotate(20deg)`},{transform:`translate(${p.x+p.w*.6}px,0) rotate(-5deg)`,offset:.35},{transform:`translate(${p.x-40}px,0) rotate(-25deg)`,offset:.75},{transform:`translate(-260px,90px) rotate(-40deg)`}],{duration:750,easing:'ease-in-out'}).onfinish=()=>d.remove();
+}
+
+/* ---------- la tablette suspendue : une grande fiole vaut 9, une petite vaut 1 ---------- */
+const fiole9=`<svg width="62" height="108" viewBox="0 0 64 112"><rect x="24" y="1" width="16" height="11" rx="3" fill="url(#or)"/><path d="M25 10H39V42C54 47 62 61 62 77C62 98 49 110 32 110S2 98 2 77C2 61 10 47 25 42Z" fill="url(#gLiq)" stroke="#cdeeff" stroke-width="2"/><path d="M13 60Q8 72 12 88" stroke="#fff" stroke-opacity=".65" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="34" cy="78" r="19" fill="#f4ecd8" stroke="#d2ae62" stroke-width="3"/><text x="34" y="88" text-anchor="middle" font-family="Cinzel,Georgia,serif" font-weight="800" font-size="28" fill="#0f1c55">9</text></svg>`;
+const fiole1=`<svg width="36" height="82" viewBox="0 0 36 84"><rect x="11" y="1" width="14" height="10" rx="3" fill="url(#or)"/><path d="M13 9H23V24L32 37V77Q32 82 27 82H9Q4 82 4 77V37L13 24Z" fill="url(#gLiq)" stroke="#cdeeff" stroke-width="2"/><rect x="7" y="47" width="22" height="24" rx="4" fill="#f4ecd8" stroke="#d2ae62" stroke-width="2"/><text x="18" y="66" text-anchor="middle" font-family="Cinzel,Georgia,serif" font-weight="800" font-size="19" fill="#0f1c55">1</text></svg>`;
+function chaine(h){
+  let s='';for(let y=-6;y<h;y+=22)s+=`<ellipse cx="11" cy="${y+9}" rx="6" ry="10" fill="none" stroke="#141a38" stroke-width="6"/><ellipse cx="11" cy="${y+9}" rx="6" ry="10" fill="none" stroke="#b98f3f" stroke-width="3"/><rect x="8.5" y="${y+15}" width="5" height="12" rx="2.5" fill="#e8c97c" stroke="#141a38" stroke-width="1.5"/>`;
+  return `<svg class="chaine" width="22" height="${h}" viewBox="0 0 22 ${h}">${s}</svg>`;
+}
+const virgule=n=>String(n).replace('.',',');
+/* base : valeur en fioles ; mult : série en cours ; total : pièces gagnées */
+async function addition(base,mult,total){
+  const t=$('tablette');
+  const bas=$('stage').classList.contains('portrait')?445:278;
+  const n9=Math.floor(base/9),n1=base%9;
+  const fioles=[...Array(n9).fill(fiole9),...Array(n1).fill(fiole1)];
+  t.style.height=bas+'px';
+  t.innerHTML=chaine(bas-8)+chaine(bas-8)+`<div class="fioles">${fioles.map((f,i)=>`<span style="animation-delay:${.35+i*.09}s">${f}</span>`).join('')}</div><div class="planche"></div><div class="ticket"><b>L'addition</b><span>Fioles : ${base}${mult>1?` · Série ×${virgule(mult)}`:''}</span><strong>+${total} ${pieceSVG}</strong></div>`;
+  t.className='on';
+  fioles.forEach((_,i)=>setTimeout(()=>son('verre'),350+i*90));
+  await attendre(1500);
+  if(t.className!=='on'||!anime)return;
+  const de=pos(t.querySelector('strong')),a=pos($('bourse'));
+  for(let i=0;i<Math.min(9,Math.ceil(total/5));i++){
+    const d=document.createElement('div');d.className='fantome piece';d.innerHTML=pieceSVG;
+    Object.assign(d.style,{left:(de.cx-17)+'px',top:(de.cy-17)+'px'});$('stage').appendChild(d);
+    const dx=a.x+14-de.cx,dy=a.cy-de.cy;
+    d.animate([{transform:'none',opacity:0},{transform:`translate(${hasard(-70,70)}px,${hasard(20,70)}px) rotateY(200deg)`,opacity:1,offset:.25},{transform:`translate(${dx}px,${dy}px) rotateY(900deg) scale(.8)`,opacity:1}],{duration:700,delay:i*70,easing:'ease-in',fill:'backwards'}).onfinish=()=>{d.remove();son('piece')};
+  }
+  await attendre(1100);
+}
+function rangerTablette(){const t=$('tablette');if(t.className==='on'){t.className='part';setTimeout(()=>{if(t.className==='part')t.className=''},450)}}
+function viderTablette(){$('tablette').className='';document.querySelectorAll('.fantome').forEach(d=>d.remove())}
 
 const CARTES={"♠":["Double dose","Alcool ×2"],"♥":["Verre d'eau","Ivresse −1"],"♦":["Au seau","Jette un verre"],"♣":["Diversion","Lucien passe"]};
 let S=null,busy=false,gen=0,muet=false,ac=null;
@@ -511,7 +669,7 @@ function son(type){
   try{
     ctx();
     const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();
-    const [f1,f2,d,w]={clic:[520,520,.06,'triangle'],verre:[1900,1500,.18,'sine'],gorgee:[260,90,.3,'sine'],flamme:[90,240,.45,'sawtooth'],gagne:[440,880,.6,'triangle'],perdu:[300,80,.8,'triangle']}[type];
+    const [f1,f2,d,w]={clic:[520,520,.06,'triangle'],verre:[1900,1500,.18,'sine'],gorgee:[260,90,.3,'sine'],piece:[1400,2100,.09,'triangle'],flamme:[90,240,.45,'sawtooth'],gagne:[440,880,.6,'triangle'],perdu:[300,80,.8,'triangle']}[type];
     o.type=w;o.frequency.setValueAtTime(f1,t);o.frequency.exponentialRampToValueAtTime(f2,t+d);
     g.gain.setValueAtTime(type==='flamme'?.04:.12,t);g.gain.exponentialRampToValueAtTime(.001,t+d);
     o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d);
@@ -600,18 +758,19 @@ const attendre=ms=>{const g=gen;return new Promise(r=>setTimeout(()=>{if(g===gen
 const reste=()=>({a:S.verres.filter(v=>v.alc).length,s:S.verres.filter(v=>!v.alc).length});
 const pl=(n,m)=>`${n} ${m}${n>1?'s':''}`;
 
-function plateau(){
+function plateau(change){
   const n=3+S.manche, a=Math.max(1,Math.min(n-1,Math.round(n/2)+rnd(3)-1));
   const t=[...Array(n)].map((_,i)=>({alc:i<a}));
   for(let i=n-1;i>0;i--){const j=rnd(i+1);[t[i],t[j]]=[t[j],t[i]]}
   t.forEach(v=>v.id=++S.id);
-  S.verres=t;S.sel=null;S.briquetP=1;S.briquetL=1;S.plateaux++;
-  if(S.plateaux>1&&S.cartes.length<4)S.cartes.push(pick(Object.keys(CARTES)));
+  S.verres=t;S.sel=null;S.plateaux++;
+  if(!change){S.briquetP=1;S.briquetL=1}
+  if(!change&&S.plateaux>1&&S.cartes.length<4)S.cartes.push(pick(Object.keys(CARTES)));
   dit(`Nouveau plateau : ${pl(a,'alcool')} et ${pl(n-a,'sirop')}, dans un ordre caché.`);
 }
 function nouvellePartie(){
-  gen++;busy=false;
-  S={manche:1,gp:0,gl:0,score:0,iP:0,iL:0,id:0,plateaux:0,cartes:['♥',pick(['♠','♦','♣'])],tour:'p',double:false,passe:false,fin:null};
+  gen++;busy=false;viderTablette();
+  S={manche:1,gp:0,gl:0,score:0,bourse:20,serie:0,iP:0,iL:0,id:0,plateaux:0,cartes:['♥',pick(['♠','♦','♣'])],tour:'p',double:false,passe:false,fin:null};
   vus.clear();cartesAvant=0;scoreVu=0;lunesAvant={jL:0,jP:0};
   voile(null);plateau();humeur('confiant');rendre();
 }
@@ -622,8 +781,8 @@ function voile(id){
 const vus=new Set();let lunesAvant={jL:0,jP:0},cartesAvant=0,scoreVu=0,compte=0;
 function monterScore(v){
   cancelAnimationFrame(compte);
-  if(!anime||v<=scoreVu){scoreVu=v;$('score').textContent=v;return}
-  const pas=()=>{scoreVu=Math.min(v,scoreVu+Math.max(1,Math.ceil((v-scoreVu)/8)));$('score').textContent=scoreVu;if(scoreVu<v)compte=requestAnimationFrame(pas)};pas();
+  if(!anime||v<=scoreVu){scoreVu=v;$('bourse').textContent=v;return}
+  const pas=()=>{scoreVu=Math.min(v,scoreVu+Math.max(1,Math.ceil((v-scoreVu)/8)));$('bourse').textContent=scoreVu;if(scoreVu<v)compte=requestAnimationFrame(pas)};pas();
 }
 
 function rendre(){
@@ -634,7 +793,7 @@ function rendre(){
   }
   $('jL').setAttribute('aria-label',S.iL+' sur 4');$('jP').setAttribute('aria-label',S.iP+' sur 4');
   saoul=S.iL/4;
-  monterScore(S.score);$('manche').textContent=`Manche ${S.manche} · ${S.gp} à ${S.gl}`;$('record').textContent='Record : '+Math.max(lire(),S.score);
+  monterScore(S.bourse);$('manche').textContent=`Manche ${S.manche} · ${S.gp} à ${S.gl}`;$('record').textContent='Gagnées : '+S.score+' · record '+Math.max(lire(),S.score);
   const r=reste();$('reste').textContent=`Restent : ${pl(r.a,'alcool')}, ${pl(r.s,'sirop')}`+(S.double?' · double dose':'');
   const moi=S.tour==='p'&&!busy&&!S.fin;
   $('plateau').innerHTML='';
@@ -655,9 +814,28 @@ function rendre(){
   cartesAvant=S.cartes.length;
   const v=S.verres.find(x=>x.id===S.sel);
   $('boire').disabled=$('servir').disabled=!moi||!v;
-  $('briquet').disabled=!moi||!v||!S.briquetP||v.vuP;
-  $('briquet').textContent=`Briquet (F) : ${S.briquetP}`;
+  const vide=!S.briquetP;
+  $('briquet').disabled=!moi||(vide?S.bourse<9:!v||v.vuP);
+  legende('briquet',vide?'Recharger · 9':'Briquet');
+  $('changer').disabled=!moi||S.bourse<12;
   $('stage').classList.toggle('tangue',anime&&S.iP>1);
+}
+
+function bouton(id,nom,texte){$(id).innerHTML=icone(nom)+`<span>${texte}</span>`}
+function legende(id,texte){$(id).querySelector('span').textContent=texte}
+bouton('boire','boire','Boire');bouton('servir','servir','Servir');bouton('briquet','briquet','Briquet');bouton('changer','changer','Changer · 12');
+$('boire').title='Boire (B)';$('servir').title='Servir à Lucien (S)';$('briquet').title='Briquet (F)';$('changer').title='Changer le plateau (C)';
+
+async function changer(){
+  if(!S||busy||S.tour!=='p'||S.fin||S.bourse<12)return;
+  busy=true;S.bourse-=12;son('piece');rendre();balayer();await attendre(anime?380:0);
+  plateau(true);busy=false;dit('Nouveau plateau contre 12 pièces.');rendre();
+}
+/* des fioles aux pièces, avec le bonus de série */
+async function encaisser(base){
+  S.serie++;const mult=S.serie>=3?2:S.serie===2?1.5:1, total=Math.floor(base*mult);
+  S.score+=total;S.bourse+=total;noter(S.score);
+  await addition(base,mult,total);rendre();rangerTablette();await attendre(anime?350:0);
 }
 
 function carte(i){
@@ -675,6 +853,8 @@ function flamme(v,couleur){
   const f=document.createElement('span');f.className='flamme '+couleur;b.appendChild(f);return f;
 }
 async function briquet(){
+  if(!S||busy||S.tour!=='p'||S.fin)return;
+  if(!S.briquetP){if(S.bourse<9)return;S.bourse-=9;S.briquetP=1;son('piece');dit('Briquet rechargé.');rendre();return}
   const v=S.verres.find(x=>x.id===S.sel);
   if(busy||S.tour!=='p'||!v||v.vuP||!S.briquetP)return;
   busy=true;S.briquetP--;rendre();son('flamme');humeur('surpris');
@@ -691,25 +871,25 @@ async function avaler(v,qui,lanceur){
   son('verre');await attendre(anime?850:600);son('gorgee');
   S.verres=S.verres.filter(x=>x!==v);S.sel=null;
   const dose=v.alc?(S.double?2:1):0;if(v.alc)S.double=false;
-  effetBoisson(qui,v.alc);const avant=S.score;
+  effetBoisson(qui,v.alc);let gain=0;
   if(qui==='l'){
     S.iL=Math.min(4,S.iL+dose);
-    if(lanceur==='p'&&dose)S.score+=100*dose;
+    if(lanceur==='p'){if(dose)gain=dose>1?38:19;else S.serie=0}
     if(dose){humeur(S.iL>=3?'epuise':'colere');dit(pick(["Lucien grimace. C'était bien de l'alcool.","« Ça, tu vas me le payer. »","Lucien tousse : alcool !"]))}
     else{humeur('heureux');dit(pick(["« Du sirop ! Quelle délicatesse. »","Lucien savoure : c'était du sirop."]))}
   }else{
     S.iP=Math.min(4,S.iP+dose);
-    if(dose){humeur('malicieux');dit(pick(["De l'alcool. La pièce tangue.","« Alors, ça réchauffe ? »"]))}
-    else{if(lanceur==='p')S.score+=50;humeur('gene');dit(lanceur==='p'?"Du sirop : +50 points, vous rejouez.":"Du sirop ! Lucien s'est trompé.")}
+    if(dose){S.serie=0;humeur('malicieux');dit(pick(["De l'alcool. La pièce tangue.","« Alors, ça réchauffe ? »"]))}
+    else{if(lanceur==='p')gain=11;humeur('gene');dit(lanceur==='p'?"Du sirop : vous rejouez.":"Du sirop ! Lucien s'est trompé.")}
   }
-  if(S.score>avant)annoncerPoints(S.score-avant,qui==='l'?800:640,qui==='l'?170:520);
-  rendre();await attendre(1500);
+  rendre();await attendre(gain?900:1500);
+  if(gain)await encaisser(gain);
   if(S.iP>=4){
     if(++S.gl>=2){terminer(false);return false}
     S.fin='manchePerdue';noter(S.score);ecranFin();return false;
   }
   if(S.iL>=4){
-    S.score+=500+100*(4-S.iP);annoncerPoints(500+100*(4-S.iP),640,250);
+    await encaisser(29+9*(4-S.iP));
     if(++S.gp>=2){terminer(true);return false}
     S.fin='manche';noter(S.score);ecranFin();return false;
   }
@@ -722,7 +902,7 @@ function ecranFin(){
   voile('ecranFin');humeur({defaite:'heureux',victoire:'triste',manche:'epuise',manchePerdue:'malicieux'}[f]);$('stage').classList.remove('tangue');
   if(f==='victoire'||f==='manche')fete();else cendres();
   $('finTitre').textContent={defaite:'Vous tombez',victoire:'La nuit est à vous',manche:'Manche gagnée',manchePerdue:'Manche perdue'}[f];
-  $('finTexte').textContent=`${{defaite:'Lucien lève son verre à votre santé.',victoire:'Lucien rend les armes.',manche:'Lucien pique du nez. Le prochain plateau sera plus grand.',manchePerdue:'Vous reprenez vos esprits. Lucien ressert déjà.'}[f]} Points : ${S.score}. Record : ${lire()}.`;
+  $('finTexte').textContent=`${{defaite:'Lucien lève son verre à votre santé.',victoire:'Lucien rend les armes.',manche:'Lucien pique du nez. Le prochain plateau sera plus grand.',manchePerdue:'Vous reprenez vos esprits. Lucien ressert déjà.'}[f]} Pièces gagnées : ${S.score}. Record : ${lire()}.`;
   $('suite').textContent=f.startsWith('manche')?'Manche suivante':'Rejouer';
   son(f==='defaite'||f==='manchePerdue'?'perdu':'gagne');busy=false;
 }
@@ -759,13 +939,17 @@ async function tourLucien(){
 $('boire').onclick=()=>agir('p');
 $('servir').onclick=()=>agir('l');
 $('briquet').onclick=briquet;
+$('changer').onclick=changer;
+function fermerMenu(){$('outils').classList.remove('ouvert');$('menu').setAttribute('aria-expanded','false');$('menu').textContent='☰ Menu'}
+$('menu').onclick=()=>{const o=$('outils').classList.toggle('ouvert');$('menu').setAttribute('aria-expanded',o);$('menu').textContent=o?'✕ Fermer':'☰ Menu'};
+$('ecu').innerHTML=pieceSVG;
 $('jouer').onclick=()=>{son('clic');nouvellePartie()};
 $('voirRegles').onclick=()=>voile('ecranRegles');
 $('fermerRegles').onclick=()=>voile('ecranAccueil');
-$('accueil').onclick=()=>{gen++;busy=false;S=null;saoul=0;$('stage').classList.remove('tangue');voile('ecranAccueil');humeur('confiant')};
+$('accueil').onclick=()=>{fermerMenu();gen++;busy=false;S=null;viderTablette();saoul=0;$('stage').classList.remove('tangue');voile('ecranAccueil');humeur('confiant')};
 $('suite').onclick=()=>{
   if(!S.fin.startsWith('manche')){nouvellePartie();return}
-  S.manche++;S.iP=S.iL=0;lunesAvant={jL:0,jP:0};S.tour='p';S.double=S.passe=false;S.fin=null;plateau();humeur('determine');voile(null);rendre();
+  S.manche++;S.iP=S.iL=0;S.serie=0;lunesAvant={jL:0,jP:0};S.tour='p';S.double=S.passe=false;S.fin=null;plateau();humeur('determine');voile(null);rendre();
 };
 $('musique').onclick=basculerMusique;
 $('choisir').onclick=()=>$('fichier').click();
@@ -780,9 +964,15 @@ addEventListener('keydown',e=>{
   if(!S||document.querySelector('.voile.on'))return;
   const k=e.key.toLowerCase(), n=+e.code.replace(/^(Digit|Numpad)/,'');
   if(n>=1&&S.verres[n-1]&&S.tour==='p'&&!busy){S.sel=S.verres[n-1].id;son('clic');rendre()}
-  if(k==='b')agir('p'); if(k==='s')agir('l'); if(k==='f')briquet();
+  if(k==='b')agir('p'); if(k==='s')agir('l'); if(k==='f')briquet(); if(k==='c')changer();
 });
-function ajuster(){const k=Math.min(innerWidth/1280,innerHeight/720);$('stage').dataset.k=k;$('stage').style.transform=`translate(-50%,-50%) scale(${k})`}
+function ajuster(){
+  const debout=innerHeight>innerWidth*1.1, W=debout?720:1280, H=debout?1280:720, k=Math.min(innerWidth/W,innerHeight/H), st=$('stage');
+  st.classList.toggle('portrait',debout);st.classList.toggle('compact',k<.75);
+  st.style.width=W+'px';st.style.height=H+'px';st.dataset.k=k;st.style.transform=`translate(-50%,-50%) scale(${k})`;
+  if(fx.width!==W*1.5){fx.width=W*1.5;fx.height=H*1.5;fx.style.width=W+'px';fx.style.height=H+'px';gx.setTransform(1.5,0,0,1.5,0,0);P.length=0;viderTablette()}
+  if(k>=.75)fermerMenu();
+}
 addEventListener('resize',ajuster);ajuster();
 function etatAnim(){
   $('anim').textContent=anime?'Animations : oui':'Animations : non';
@@ -797,7 +987,7 @@ voile('ecranAccueil');humeur('confiant');
 
 /* reprend la partie si la page est rechargée par une mise à jour */
 function demarrer(d){
-  if(!d||!d.S)return;S=d.S;humeur(S.mood||'confiant');dit(S.msg||'');voile(null);
+  if(!d||!d.S)return;S=d.S;S.bourse??=20;S.serie??=0;humeur(S.mood||'confiant');dit(S.msg||'');voile(null);
   if(S.fin){rendre();ecranFin()}else if(S.tour==='l')tourLucien();else rendre();
 }
 window.claude?.hot?.snapshot?.(()=>({S}));
